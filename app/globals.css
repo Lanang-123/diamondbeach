@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
+@theme {
+  /* --- Custom Brand Colors (Sudah benar) --- */
+  --color-primary: #023573;
+  --color-primary-light: #03489e; 
+  --color-primary-dark: #011c3d;  
+  
+  --color-secondary: #C5A059;
+  --color-tertiary: #F4F1EA;
+  --color-neutral-brand: #606B7A;
+
+  /* --- PERBAIKAN CUSTOM FONTS --- */
+  /* Menimpa font-sans bawaan Tailwind dengan Manrope */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  
+  /* Membuat class custom 'font-heading' untuk Noto Serif */
+  --font-heading: var(--font-noto-serif), ui-serif, Georgia, serif;
+}
+
+/* Base Settings */
 :root {
-  --background: #ffffff;
+  --background: #F4F1EA; 
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Pakai font-sans (yang sudah ditimpa Manrope) untuk body */
+  font-family: var(--font-sans); 
+}
+
+/* Paksa Noto Serif untuk heading */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
 }
